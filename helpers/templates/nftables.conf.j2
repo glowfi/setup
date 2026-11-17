@@ -58,6 +58,8 @@ table inet my_table {
 		# LAN-only services (private address ranges)
 		tcp dport 1714-1764 ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } accept   comment "KDE Connect"
 		udp dport 1714-1764 ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } accept   comment "KDE Connect"
+        tcp dport 53317 ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } accept   comment "LocalSend transfers"
+        udp dport 53317 ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } accept   comment "LocalSend discovery"
 		udp dport mdns ip  daddr 224.0.0.251 accept   comment "mDNS / avahi discovery"
 		udp dport mdns ip6 daddr ff02::fb    accept   comment "mDNS / avahi discovery"
 
