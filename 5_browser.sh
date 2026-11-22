@@ -5,6 +5,10 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 source "${SCRIPT_DIR}/helpers/pkg_installer.sh"
 source "${SCRIPT_DIR}/helpers/header.sh"
 
+######## Chromium ########
+
+install "chromium" "pac"
+
 ######## Brave ########
 
 header "Setting up Brave"
