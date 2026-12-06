@@ -40,6 +40,26 @@ else
 fi
 
 install "bluez bluez-utils" "pac"
+mkdir -p ~/.config/wireplumber/wireplumber.conf.d
+cat >~/.config/wireplumber/wireplumber.conf.d/51-bluez.conf <<'EOF'
+monitor.bluez.properties = {
+  bluez5.roles = [ a2dp_source hfp_hf hfp_ag ]
+  bluez5.enable-sbc-xq = true
+  bluez5.enable-hw-volume = true
+}
+wireplumber.settings = {
+  bluetooth.autoswitch-to-headset-profile = false
+}
+monitor.bluez.rules = [
+  {
+    matches = [ { device.name = "~bluez_card.*" } ]
+    actions = { update-props = { bluez5.auto-connect = [ hfp_hf hsp_hs a2dp_sink ] } }
+  }
+]
+EOF
+sudo sed -i 's/^#\?\s*FastConnectable\s*=.*/FastConnectable = true/; s/^#\?\s*AutoEnable\s*=.*/AutoEnable=true/' /etc/bluetooth/main.conf
+echo "options btusb enable_autosuspend=0" | sudo tee /etc/modprobe.d/btusb.conf >/dev/null
+
 install "easyeffects lsp-plugins" "pac"
 mkdir -p "${HOME}/.config/easyeffects/output"
 curl -fL --retry 5 -o /tmp/easyeffects-install.sh \
