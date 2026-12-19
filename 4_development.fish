@@ -207,7 +207,8 @@ set scripts \
     send.sh \
     dir2clip.sh \
     clipmenu.sh \
-    netps.sh
+    netps.sh \
+    resume_browser_downloads.py
 
 set SCRIPTS_SRC_DIR "$HOME/.dotfiles/scripts"
 set SCRIPTS_DST_DIR "$HOME/.local/bin"
