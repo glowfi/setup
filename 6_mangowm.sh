@@ -195,7 +195,8 @@ for m in \
 	text/javascript application/javascript application/json \
 	text/x-makefile text/x-cmake text/markdown text/x-readme \
 	application/x-yaml text/x-toml application/toml application/xml \
-	text/html text/css; do
+	text/html text/css \
+	text/x-qml text/x-log; do
 	xdg-mime default nvim.desktop "$m"
 done
 
