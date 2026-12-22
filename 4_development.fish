@@ -313,10 +313,6 @@ chmod +x kubectl
 mv kubectl $HOME/.local/bin
 go install github.com/derailed/k9s@latest
 
-# Zed 
-header "Installing Zed"
-install zed pac
-
 # Neovim
 header "Installing Neovim"
 install "tree-sitter tree-sitter-cli shfmt" pac
