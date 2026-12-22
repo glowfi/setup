@@ -40,6 +40,9 @@ header "Installing mux,direnv"
 
 install "direnv tmux" pac
 
+# Copy tmux conf
+cp -r "$HOME/.dotfiles/configs/.tmux.conf" $HOME
+
 # NodeJS
 header "Installing nodeJS"
 
